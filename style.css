@@ -276,6 +276,35 @@ body {
 }
 
 /* ========== 商品信息 ========== */
+.pricing-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: var(--spacing-lg);
+  background: #F5F5F5;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: var(--color-primary);
+  color: var(--color-text-white);
+  box-shadow: 0 2px 8px rgba(232, 102, 59, 0.3);
+}
+
 .pricing-list {
   display: flex;
   flex-direction: column;

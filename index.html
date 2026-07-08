@@ -162,12 +162,16 @@
         <div class="section-title-block">
           <div class="section-heading">商品定价</div>
         </div>
+        <div class="pricing-toggle">
+          <button class="toggle-btn active" data-period="monthly">按月付</button>
+          <button class="toggle-btn" data-period="yearly">按年付</button>
+        </div>
         <div class="pricing-list">
           <!-- 体验版 -->
           <div class="pricing-card">
             <div class="pricing-header">
-              <div class="pricing-name">体验版</div>
-              <div class="pricing-price">¥80<span class="pricing-unit">/月</span></div>
+              <div class="pricing-name">龙虾体验版</div>
+              <div class="pricing-price" data-monthly="¥80" data-yearly="¥888">¥80<span class="pricing-unit" data-monthly-unit="/月" data-yearly-unit="/年">/月</span></div>
             </div>
             <div class="pricing-tagline">快速体验 OpenClaw AI 助手</div>
             <ul class="pricing-features">
@@ -179,8 +183,8 @@
           <!-- 高级版 -->
           <div class="pricing-card">
             <div class="pricing-header">
-              <div class="pricing-name">高级版</div>
-              <div class="pricing-price">¥80<span class="pricing-unit">/月</span></div>
+              <div class="pricing-name">龙虾高级版</div>
+              <div class="pricing-price" data-monthly="¥80" data-yearly="¥888">¥80<span class="pricing-unit" data-monthly-unit="/月" data-yearly-unit="/年">/月</span></div>
             </div>
             <div class="pricing-tagline">你的全天候 AI 工作伙伴</div>
             <ul class="pricing-features">
@@ -193,8 +197,8 @@
           <!-- 旗舰版 -->
           <div class="pricing-card">
             <div class="pricing-header">
-              <div class="pricing-name">旗舰版</div>
-              <div class="pricing-price">¥259<span class="pricing-unit">/月</span></div>
+              <div class="pricing-name">龙虾旗舰版</div>
+              <div class="pricing-price" data-monthly="¥259" data-yearly="¥2888">¥259<span class="pricing-unit" data-monthly-unit="/月" data-yearly-unit="/年">/月</span></div>
             </div>
             <div class="pricing-tagline">更多调用次数，效率全面提升</div>
             <ul class="pricing-features">
@@ -241,5 +245,19 @@
 
     </div>
   </div>
+  <script>
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelector('.toggle-btn.active').classList.remove('active');
+        this.classList.add('active');
+        const period = this.dataset.period;
+        document.querySelectorAll('.pricing-price').forEach(price => {
+          const unit = price.querySelector('.pricing-unit');
+          price.firstChild.textContent = price.dataset[period];
+          unit.textContent = unit.dataset[period + 'Unit'];
+        });
+      });
+    });
+  </script>
 </body>
 </html>
